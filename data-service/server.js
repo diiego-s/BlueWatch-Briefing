@@ -12,13 +12,13 @@ app.use(express.json());
 
 // Each resource keeps its routes in a separate file, "mounted" on a prefix:
 // the router's paths are appended to the prefix (e.g. '/reports' + '/:id' = '/reports/:id')
-const reportRoutes = require('../../src/reports/report_routes.js');
+const reportRoutes = require('./src/reports/report_routes.js');
 app.use('/reports', reportRoutes);
 
-const missionRoutes = require('../../src/missions/mission_routes.js');
+const missionRoutes = require('./src/missions/mission_routes.js');
 app.use('/missions', missionRoutes);
 
-const volunteerRoutes = require('../../src/volunteers/volunteer_routes.js');
+const volunteerRoutes = require('./src/volunteers/volunteer_routes.js');
 app.use('/volunteers', volunteerRoutes);
 
 //EXAMPLE 0
