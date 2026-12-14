@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: BlueWatch
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./data-service/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d BlueWatch"]
+      interval: 5s
+      retries: 10
+
+  data-service:
+    build: ./data-service
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: BlueWatch
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      PORT: 3000
+    ports: ["3000:3000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  weather-adapter:
+    build: ./weather-adapter
+    environment:
+      PORT: 3001
+    ports: ["3001:3001"]
+
+  mission-safety:
+    build: ./mission-safety
+    environment:
+      PORT: 3002
+      MAX_WAVE_M: 2.0
+      MAX_WIND_KMH: 25
+      MAX_HAZARD_REPORTS: 1
+    ports: ["3002:3002"]
+
+  mission-briefing:
+    build: ./mission-briefing
+    environment:
+      PORT: 3003
+      DATA_SERVICE_URL: http://data-service:3000
+      WEATHER_ADAPTER_URL: http://weather-adapter:3001
+      MISSION_SAFETY_URL: http://mission-safety:3002
+      BASIC_USER: ${BASIC_USER}
+      BASIC_PASSWORD: ${BASIC_PASSWORD}
+    ports: ["3003:3003"]
+    depends_on: [data-service, weather-adapter, mission-safety]
+
+volumes:
+  pgdata:
