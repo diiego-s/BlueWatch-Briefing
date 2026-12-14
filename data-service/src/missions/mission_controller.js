@@ -56,16 +56,32 @@ const postMission = (req, res) => {
 const getMissionbyId = (req, res) => {
     // URL parameters are strings: convert to an integer
     const id = parseInt(req.params.id);
+    // Not a number -> 400 Bad Request
+    if(Number.isNaN(id))
+        return res.status(400).json({ error: "Invalid mission id" });
 
-    // Run the query passing the id as the value of $1; the callback receives the error and the result
     pool.query(queries.getMissionbyId, [id], (error, result) => {
-        // No row found -> 404 Not Found
-        if(result.rowCount === 0) 
-            return res.status(404).json({message: "Mission not found"})
         // Database error -> 500 Internal Server Error
         if(error) 
             return res.status(500).json({ error: "Internal error of the database" });
-        // All good -> 200 OK with the rows found, as JSON
+        // No row found -> 404 Not Found
+        if(result.rowCount === 0) 
+            return res.status(404).json({message: "Mission not found"});
+        // All good -> 200 OK with the mission as a single JSON object
+        res.status(200).json(result.rows[0]);
+    });
+}
+
+// GET /missions/:id/reports
+// Return all reports of the mission with the id given in the URL
+const getMissionReports = (req, res) => {
+    const id = parseInt(req.params.id);
+    if(Number.isNaN(id))
+        return res.status(400).json({ error: "Invalid mission id" });
+
+    pool.query(queries.getReportsByMission, [id], (error, result) => {
+        if(error) 
+            return res.status(500).json({ error: "Internal error of the database" });
         res.status(200).json(result.rows);
     });
 }
@@ -74,5 +90,6 @@ const getMissionbyId = (req, res) => {
 module.exports = {
     getMissionbyId,
     getMissionList,
-    postMission
+    postMission,
+    getMissionReports
 };
