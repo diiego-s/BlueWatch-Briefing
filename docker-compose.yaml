@@ -38,8 +38,11 @@ services:
     environment:
       PORT: 3002
       MAX_WAVE_M: 2.0
+      WAVE_TOLERANCE_M: 0.3
       MAX_WIND_KMH: 25
+      WIND_TOLERANCE_KMH: 3
       MAX_HAZARD_REPORTS: 1
+      HAZARD_TYPE: hazard
     ports: ["3002:3002"]
 
   mission-briefing:
