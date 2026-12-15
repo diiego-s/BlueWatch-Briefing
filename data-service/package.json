@@ -19,11 +19,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/diiego-s/BlueWatch.git"
+    "url": "git+https://github.com/diiego-s/BlueWatch-Briefing.git"
   },
   "bugs": {
-    "url": "https://github.com/diiego-s/BlueWatch/issues"
+    "url": "https://github.com/diiego-s/BlueWatch-Briefing/issues"
   },
-  "homepage": "https://github.com/diiego-s/BlueWatch#readme",
+  "homepage": "https://github.com/diiego-s/BlueWatch-Briefing#readme",
   "description": ""
 }
